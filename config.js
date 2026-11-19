@@ -1,9 +1,9 @@
-// CONFIGURACIÓN DE FIREBASE — RetoPuente (Grupo ICS4A)
+// CONFIGURACIÓN DE FIREBASE — RetoPuente 3 etapas (Grupo ICS4A)
 window.FIREBASE_CONFIG = {
-  apiKey: "AIzaSyDmOVVnDR4nsjpmIZdqGpaOBnRn88-4B8o",
-  authDomain: "retopuente-ics4a.firebaseapp.com",
-  projectId: "retopuente-ics4a",
-  storageBucket: "retopuente-ics4a.firebasestorage.app",
-  messagingSenderId: "658754226533",
-  appId: "1:658754226533:web:9a682064f2d1be58ba798c"
+  apiKey: "AIzaSyAAVqOkKISY2Pq5B2yFQzKaR_axabqT5hs",
+  authDomain: "retopuente-3etapas.firebaseapp.com",
+  projectId: "retopuente-3etapas",
+  storageBucket: "retopuente-3etapas.firebasestorage.app",
+  messagingSenderId: "29274600432",
+  appId: "1:29274600432:web:d733c39133a8831de0a335"
 };
