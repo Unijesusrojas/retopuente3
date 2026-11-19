@@ -56,7 +56,10 @@ input{width:100%;font:600 17px Nunito,sans-serif;padding:12px 14px;border:3px so
 .bubble{position:absolute;left:calc(clamp(78px,15%,120px) + 10px);bottom:clamp(70px,13%,110px);background:#fff;border:3px solid var(--line);border-radius:16px;padding:8px 12px;font:18px 'Lilita One',sans-serif;max-width:46%;display:none}
 .testing .banner,.testing .eng,.testing .bubble{display:block}
 .banner{max-width:calc(100% - 20px);white-space:normal;text-align:center;font-size:clamp(14px,2.6vw,20px)}
-.rep{position:absolute;top:58px;left:50%;transform:translateX(-50%);display:none;align-items:center;gap:12px;background:rgba(29,36,51,.92);color:#fff;border:3px solid var(--yellow);border-radius:16px;padding:8px 12px;z-index:3;max-width:calc(100% - 20px)}
+.rep{display:none;align-items:center;gap:12px;background:#1d2433;color:#fff;border:3px solid var(--yellow);border-radius:16px;padding:8px 12px;margin:0 0 10px;box-shadow:0 5px 0 rgba(0,0,0,.28)}
+.rep span{flex:1}.rep.low b{color:#ff6b61}
+.repairing .banner{display:none!important}
+@media(max-width:600px){.banner{font-size:13px;padding:4px 8px;top:6px;border-width:2px}.rep{gap:8px;padding:6px 10px}.rep b{font-size:34px!important}.rep span{font-size:14px!important}}
 .rep.on{display:flex}.rep b{font:44px/1 'Lilita One',sans-serif;color:var(--yellow);min-width:34px;text-align:center}.rep span{font-weight:800;font-size:15px}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;background:var(--card);border:4px solid var(--line);border-radius:18px;padding:12px}
 .tools .grow{flex:1}
@@ -134,10 +137,10 @@ li:nth-child(1) .med{background:#f5b301}li:nth-child(2) .med{background:#b9c2cf}
 
 <section class="screen" id="sGame">
 <div class="bar"><span class="chip" id="who">Jugador</span><span class="chip">Palitos <span id="cnt">0 / 25</span><span class="meter"><i id="mtr" style="width:0"></i></span></span></div>
+<div class="rep" id="rep"><b id="repN">5</b><span id="repT">¡Repara tu puente!</span><button class="btn sm" id="repGo" type="button">Continuar</button></div>
 <div class="stage" id="stage">
 <canvas id="cv"></canvas>
 <div class="banner" id="banner"><span id="stg">CARGA:</span> <b id="ld">0 kg</b> <em id="lim"></em></div>
-<div class="rep" id="rep"><b id="repN">5</b><span id="repT">¡Repara tu puente!</span><button class="btn sm" id="repGo" type="button">Continuar</button></div>
 <svg class="eng" viewBox="0 0 100 130" aria-hidden="true"><path d="M16 130c0-34 13-46 34-46s34 12 34 46z" fill="#ff7a1a" stroke="#1d2433" stroke-width="3"/><path d="M32 98v32M68 98v32" stroke="#e8f04a" stroke-width="6"/><circle cx="50" cy="58" r="22" fill="#f2c39b" stroke="#1d2433" stroke-width="3"/><circle cx="42" cy="57" r="6" fill="#fff" stroke="#1d2433" stroke-width="2.5"/><circle cx="58" cy="57" r="6" fill="#fff" stroke="#1d2433" stroke-width="2.5"/><circle cx="42" cy="57" r="2" fill="#1d2433"/><circle cx="58" cy="57" r="2" fill="#1d2433"/><path d="M39 68q11-7 22 0q-11 5-22 0z" fill="#6b4a33"/><ellipse id="mouth" cx="50" cy="74" rx="3" ry="2" fill="#1d2433"/><path d="M25 46a25 23 0 0 1 50 0z" fill="#ffc928" stroke="#1d2433" stroke-width="3"/><rect x="20" y="43" width="60" height="7" rx="3.5" fill="#ffc928" stroke="#1d2433" stroke-width="3"/><path d="M50 24v18" stroke="#1d2433" stroke-width="3"/></svg>
 <div class="bubble" id="bubble">Vamos a ver…</div>
 <div class="modal" id="res"><div class="card">
@@ -350,9 +353,10 @@ function floodSim(){const r=analyze(floodLoads());sim={r,load:0,vis:r.unstable||
 function floodDone(){const go=()=>pauseThen('Última prueba: ¡la carga!',beginLoad);
 if(run.pend)beginRepair(2,()=>{if(!unitR()){collapseRun(2);return}go()});else if(!unitR())collapseRun(2);else pauseThen('¡Sin daños! Tu puente resistió la inundación',beginLoad)}
 function beginRepair(stg,next){const n=run.pend;phase='repair';sim=null;run.repLeft=n;run.repT=REP_T;run.repTick=REP_T+1;run.next=next;run.pend=0;
-$('#repT').textContent='¡Repara tu puente! Coloca hasta '+n+' palito'+(n>1?'s':'');$('#rep').classList.add('on');
+$('#repT').textContent='¡Repara tu puente! Coloca hasta '+n+' palito'+(n>1?'s':'');$('#rep').classList.add('on');$('#rep').classList.remove('low');stage.classList.add('repairing');
+try{const rr=$('#rep').getBoundingClientRect();if(rr.top<0||rr.bottom>innerHeight)$('#rep').scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}
 setBanner('ETAPA '+stg+'/3 · REPARACIÓN','perdiste '+n+' palito'+(n>1?'s':''));say('¡Rápido, repáralo!');auPhase('build')}
-function endRepair(){if(phase!=='repair')return;$('#rep').classList.remove('on');sel=null;sfx.go();auPhase('load');const nx=run.next;run.next=null;nx()}
+function endRepair(){if(phase!=='repair')return;$('#rep').classList.remove('on');stage.classList.remove('repairing');sel=null;sfx.go();auPhase('load');const nx=run.next;run.next=null;nx()}
 function pauseThen(msg,next){phase='pause';sim=null;run.pt=1.6;run.pnext=next;say(msg);setBanner('¡BIEN!',msg.replace('¡Sin daños! ',''));sfx.stage()}
 function beginLoad(){const r=solve();if(r.err||r.unstable){sim={r:{},load:0};collapseRun(3);return}
 const Pk=r.P;sim={r,load:0,t:0,D:Math.min(7,2.4+Pk/14),vis:.22/(r.maxU*Pk),Pk};phase='load';say('Vamos a ver…')}
@@ -364,7 +368,7 @@ function collapse(){auStop();sfx.crack();setTimeout(sfx.splash,850);const r=sim.
 members.forEach((m,i)=>{const[ax,ay]=pos(m.a),[bx,by]=pos(m.b);
 if(i===r.crit){const mx=(ax+bx)/2,my=(ay+by)/2;piece(ax,ay,mx,my,m.n,-1);piece(mx,my,bx,by,m.n,1);crack={x:mx,y:my,t:0}}else piece(ax,ay,bx,by,m.n,0)});
 const[lx,ly]=pos(LOAD);sim.wx=lx;sim.wy=ly;sim.wv=0;if(!crack)crack={x:lx,y:ly,t:0};phase='fall';tP=0;shake=1}
-function toBuild(){phase='build';auPhase('build');if(run){members=JSON.parse(run.design)}run=null;sim=null;pieces=[];crack=null;$('#rep').classList.remove('on');
+function toBuild(){phase='build';auPhase('build');if(run){members=JSON.parse(run.design)}run=null;sim=null;pieces=[];crack=null;$('#rep').classList.remove('on');stage.classList.remove('repairing');
 stage.classList.remove('testing');$('#tools').style.display='';$('#hint').style.display='';$('#res').classList.remove('on');ui()}
 $('#go').onclick=startRun;
 $('#repGo').onclick=endRepair;
@@ -407,7 +411,7 @@ if(sim){sim.load=w;if(w>0){shake=Math.max(shake,w*.35);const brk=[];
 if(sim.r.unstable){if(w>.15)members.forEach((m,i)=>{if(sub(m)>0&&(sim.r.loose?.has(m.a)||sim.r.loose?.has(m.b)||!sim.r.loose?.size))brk.push(i)})}
 else if(sim.r.util&&!sim.r.none)members.forEach((m,i)=>{if(sim.r.util[i]&&sim.r.util[i].r*w>=1)brk.push(i)});
 if(brk.length){breakMembers(brk,2);say('¡El agua arrancó palitos!');floodSim();sim.load=w}}}}
-else if(phase==='repair'){run.repT-=dt;const s=Math.ceil(run.repT);if(s<run.repTick){run.repTick=s;if(s>0)sfx.tick()}$('#repN').textContent=Math.max(0,s);if(run.repT<=0)endRepair()}
+else if(phase==='repair'){run.repT-=dt;const s=Math.ceil(run.repT);if(s<run.repTick){run.repTick=s;if(s>0)sfx.tick()}$('#repN').textContent=Math.max(0,s);$('#rep').classList.toggle('low',s<=2);if(run.repT<=0)endRepair()}
 else if(phase==='pause'){run.pt-=dt;if(run.pt<=0){const nx=run.pnext;run.pnext=null;nx()}}
 else if(phase==='load'){sim.t+=dt;const f=Math.min(1,sim.t/sim.D);sim.load=sim.Pk*Math.pow(f,.8);const q=sim.Pk?sim.load/sim.Pk:1;
 setBanner('ETAPA 3/3 · CARGA:',sim.load.toFixed(1)+' kg',q>.85?'/ ¡AL LÍMITE!':'');
