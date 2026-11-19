@@ -67,6 +67,10 @@ input{width:100%;font:600 17px Nunito,sans-serif;padding:12px 14px;border:3px so
 .modal{position:absolute;inset:0;display:none;place-items:center;background:rgba(15,25,45,.45);padding:12px}
 .modal.on{display:grid}
 .modal .card{max-width:420px;text-align:center}
+.modal .card{max-height:100%;overflow:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:600px){#res.on{position:fixed;inset:0;z-index:9;padding:12px;background:rgba(15,25,45,.6)}
+#res .card{max-height:calc(100dvh - 24px);padding:16px}#res h2{font-size:24px;margin-bottom:6px}#res .big{font-size:46px;margin:4px 0}
+#res p{font-size:14px;line-height:1.4}#res .row2{margin-top:10px;gap:8px}#res .row2 .btn{flex:1 1 100%}}
 .big{font:clamp(48px,10vw,72px)/1 'Lilita One',sans-serif;color:var(--blue);margin:6px 0}
 .row2{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
 .board{max-width:640px;margin:0 auto;background:linear-gradient(#2a6fd0,#1a4fa0);color:#fff}
@@ -360,7 +364,7 @@ function endRepair(){if(phase!=='repair')return;$('#rep').classList.remove('on')
 function pauseThen(msg,next){phase='pause';sim=null;run.pt=1.6;run.pnext=next;say(msg);setBanner('¡BIEN!',msg.replace('¡Sin daños! ',''));sfx.stage()}
 function beginLoad(){const r=solve();if(r.err||r.unstable){sim={r:{},load:0};collapseRun(3);return}
 const Pk=r.P;sim={r,load:0,t:0,D:Math.min(7,2.4+Pk/14),vis:.22/(r.maxU*Pk),Pk};phase='load';say('Vamos a ver…')}
-function collapseRun(stg){run.failed=stg;auStop();sfx.crack();setTimeout(sfx.splash,850);
+function collapseRun(stg){run.failed=stg;setBanner('ETAPA '+stg+'/3 · '+(stg===1?'TRÁFICO':stg===2?'INUNDACIÓN':'CARGA'),'¡SE CAYÓ!');auStop();sfx.crack();setTimeout(sfx.splash,850);
 members.forEach(m=>{const[ax,ay]=pos(m.a),[bx,by]=pos(m.b);piece(ax,ay,bx,by,m.n,0)});
 const[lx,ly]=pos(LOAD);if(!crack)crack={x:lx,y:ly,t:0};sim=sim||{};sim.Pk=0;sim.wy=undefined;run.carFall=phase==='traffic';
 phase='fall';tP=0;shake=1;say(stg===1?'¡El tráfico lo derrumbó!':stg===2?'¡El agua se lo llevó!':'¡Se desarmó!')}
