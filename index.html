@@ -87,6 +87,15 @@ input{width:100%;font:600 17px Nunito,sans-serif;padding:12px 14px;border:3px so
 .ric{width:46px;height:46px;border-radius:12px;border:3px solid var(--line);display:grid;place-items:center}.ric svg{width:32px;height:32px}
 .ric.Alumno{background:#3d7fd6}.ric.Maestro{background:#3cb54a}.ric.Visita{background:#a54fd1}
 .when{font:700 13px Nunito,sans-serif;color:#4a5468;white-space:nowrap;text-align:right}
+.priv{font-size:13px;color:#4a5468;margin:4px 2px 0}
+.pcount{display:flex;align-items:center;gap:12px;margin:4px 0 10px}.pcount b{font:54px/1 'Lilita One',sans-serif;color:var(--blue)}.pcount span{font-weight:800;color:#4a5468;max-width:10em}
+.lastp{display:flex;align-items:center;gap:10px;background:#eef3fb;border:3px solid var(--line);border-radius:14px;padding:8px 10px;min-height:62px}
+.lastp small{display:block;font-size:12px;color:#4a5468;font-weight:800}.lastp b{font-size:18px}
+.prize{margin:10px 0 0;font-size:14px;background:#fff3c4;border:2px solid #e2a400;border-radius:12px;padding:8px 10px}
+.loginf{display:flex;flex-wrap:wrap;gap:8px}.loginf input{flex:1 1 160px;padding:10px 12px;font-size:16px}
+.sesbox{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800}
+.wa{display:inline-block;margin-top:3px;background:#25d366;color:#fff;font-weight:900;font-size:12px;border:2px solid var(--line);border-radius:999px;padding:1px 9px;text-decoration:none}
+.who .tel{display:block;font:800 14px Nunito,sans-serif;color:#1d2433;margin-top:2px}
 .th{width:96px;height:62px;padding:0;border:2px solid var(--line);border-radius:8px;background:#1f5fae;cursor:pointer;overflow:hidden;display:block}.th svg{width:100%;height:100%;display:block}
 .pzbig{background:#1f5fae;border:3px solid var(--line);border-radius:14px;aspect-ratio:10.4/6.4;margin:6px 0}.pzbig svg{width:100%;height:100%;display:block}
 .adm .list li{grid-template-columns:44px 96px minmax(0,1fr) auto}
@@ -118,6 +127,9 @@ li:nth-child(1) .med{background:#f5b301}li:nth-child(2) .med{background:#b9c2cf}
 <input id="fName" maxlength="24" placeholder="Ej. Luis M." required>
 <label for="fCar">Carrera</label>
 <input id="fCar" maxlength="28" placeholder="Ej. Ing. Civil">
+<label for="fTel">Celular (WhatsApp)</label>
+<input id="fTel" type="tel" inputmode="tel" maxlength="18" placeholder="Ej. 662 123 4567" autocomplete="tel" required>
+<p class="priv">Solo lo usamos para avisarte por WhatsApp si ganas. No aparece en el juego.</p>
 <label>Selecciona el rol</label>
 <div class="roles" id="roles">
 <button type="button" class="role" data-r="Alumno" aria-pressed="true"><svg viewBox="0 0 40 40"><path d="M3 16 20 8l17 8-17 8z" fill="#1d2433"/><path d="M11 20v8c5 4 13 4 18 0v-8l-9 4z" fill="#33415c"/><path d="M34 17v10" stroke="#ffc928" stroke-width="3"/></svg>Alumno</button>
@@ -134,7 +146,10 @@ li:nth-child(1) .med{background:#f5b301}li:nth-child(2) .med{background:#b9c2cf}
 <li>Presiona <b>¡Listo!</b> y tu puente enfrenta <b>3 etapas</b>: tráfico con vibraciones, una inundación y la carga final hasta que se caiga.</li>
 <li>Si se rompen palitos, tienes <b>5 segundos</b> para reponer los que perdiste.</li>
 </ol><p style="margin:10px 0 0">Tip de ingeniero: los <b>triángulos</b> no se deforman, y los palitos largos se doblan (pandeo) más fácil cuando los aplastan.</p></div>
-<div class="card mini"><h3 id="miniTitle">Van ganando</h3><ol class="list" id="mini"></ol></div>
+<div class="card mini"><h3>Participantes</h3>
+<div class="pcount"><b id="pN">0</b><span>personas han participado</span></div>
+<div class="lastp" id="lastP"></div>
+<p class="prize"><b>¡Hay premio!</b> Al final de la exposición, el mejor puntaje gana. Te avisamos por WhatsApp.</p></div>
 </div>
 </div>
 </section>
@@ -168,11 +183,12 @@ li:nth-child(1) .med{background:#f5b301}li:nth-child(2) .med{background:#b9c2cf}
 
 <section class="screen" id="sBoard">
 <div class="card board">
-<h2 id="bTitle">Los mejores puentes</h2>
-<div class="adminbox" id="admBox" style="display:none">
-<label class="sw"><input type="checkbox" id="swShow" checked><span class="sl"></span><span id="swTxt">Tabla de ranking <b>visible</b> para el público</span></label>
-<p class="note" id="swNote" style="margin:4px 0 0"></p>
-</div>
+<h2 id="bTitle">Resultados del stand</h2>
+<div class="adminbox" id="loginBox" style="display:none"><b>Acceso del stand</b>
+<p class="note" style="text-align:left;margin:4px 0 8px">Inicia sesión para ver los puntajes y los números de WhatsApp.</p>
+<form id="loginF" class="loginf"><input id="lEmail" type="email" placeholder="Correo" autocomplete="username" required><input id="lPass" type="password" placeholder="Contraseña" autocomplete="current-password" required><button class="btn sm" type="submit">Entrar</button></form>
+<p class="note" id="lErr" style="text-align:left"></p></div>
+<div class="adminbox sesbox" id="sesBox" style="display:none"><span id="sesTxt"></span><button class="btn white sm" id="logout" type="button">Salir</button></div>
 <ol class="list" id="list"></ol>
 <div class="row2"><button class="btn" id="next" type="button">Volver a jugar</button><button class="btn blue" id="gal" type="button" style="display:none">Presentar mejores diseños</button></div>
 <p class="note" id="where"></p>
@@ -186,6 +202,11 @@ li:nth-child(1) .med{background:#f5b301}li:nth-child(2) .med{background:#b9c2cf}
 </div>
 <div class="modal" id="qrM" style="position:fixed;z-index:8"><div class="card"><h2>¡Escanea y juega!</h2><div id="qrBox" style="display:grid;place-items:center;background:#fff;padding:12px;border-radius:12px;min-height:200px"></div><p id="qrUrl" style="font-size:13px;overflow-wrap:anywhere;margin:10px 0 0"></p><div class="row2"><a class="btn white sm" id="qrDl" download="retopuente-qr.png" style="text-decoration:none;display:inline-flex;align-items:center">Descargar QR</a><button class="btn sm" id="qrClose" type="button">Cerrar</button></div></div></div>
 <div class="modal" id="pzM" style="position:fixed;z-index:8"><div class="card" style="max-width:640px;width:100%;max-height:92vh;overflow:auto"><h2 id="pzT">Puente</h2><div class="pzbig" id="pzB"></div><p id="pzI" style="margin:0"></p><div class="row2"><button class="btn sm" id="pzC" type="button">Cerrar</button></div></div></div>
+<div class="modal" id="thx" style="position:fixed;z-index:9"><div class="card" style="max-width:420px;text-align:center">
+<h2 id="thxT">¡Gracias por participar!</h2>
+<p>Tu resultado quedó registrado. Al final de la exposición avisaremos por <b>WhatsApp</b> a quien tenga el mejor puntaje.</p>
+<p style="color:#4a5468;margin:0">Puedes volver a intentarlo para mejorar tu puente.</p>
+<div class="row2"><button class="btn sm" id="thxGo" type="button">Volver al inicio</button></div></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -202,6 +223,7 @@ const ADMIN=location.hash==='#stand';
 let showScores=true,jugL={},dbJug=[],jugShared=false;
 try{jugL=JSON.parse(localStorage.getItem('retopuente-jug')||'{}')||{}}catch(e){jugL={}}
 try{const v=localStorage.getItem('retopuente-mostrar');if(v)showScores=v==='1'}catch(e){}
+let conL={},dbCon={},authed=false;try{conL=JSON.parse(localStorage.getItem('retopuente-con')||'{}')||{}}catch(e){conL={}}
 let local={},dbScores=[],col=null,shared=false,myId=null,fb=null,fbErr='';
 try{local=JSON.parse(localStorage.getItem('retopuente-v1')||'{}')||{}}catch(e){local={}}
 const persist=()=>{try{localStorage.setItem('retopuente-v1',JSON.stringify(local))}catch(e){}};
@@ -273,7 +295,11 @@ function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.to
 /* ---------- registro ---------- */
 $('#roles').addEventListener('click',e=>{const b=e.target.closest('.role');if(!b)return;role=b.dataset.r;document.querySelectorAll('.role').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 $('#form').addEventListener('submit',e=>{e.preventDefault();const name=$('#fName').value.trim();if(!name){toast('Escribe tu nombre');return}
-player={id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,carrera:$('#fCar').value.trim()||'—',rol:role};
+let tel=$('#fTel').value.replace(/\D/g,'');if(tel.length===12&&tel.startsWith('52'))tel=tel.slice(2);if(tel.length===13&&tel.startsWith('521'))tel=tel.slice(3);
+if(tel.length<10||tel.length>13){toast('Escribe tu número de celular a 10 dígitos');$('#fTel').focus();return}
+player={id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,carrera:$('#fCar').value.trim()||'—',rol:role,tel};
+conL[player.id]={name,tel,t:Date.now()};try{localStorage.setItem('retopuente-con',JSON.stringify(conL))}catch(e){}
+if(fb&&fb.saveContact)fb.saveContact(player.id,{name,tel,t:Date.now()}).catch(e=>console.error('contacto',e));
 jugL[player.id]={name:player.name,carrera:player.carrera,rol:player.rol,t:Date.now()};try{localStorage.setItem('retopuente-jug',JSON.stringify(jugL))}catch(e){}
 if(fb)fb.savePlayer(player.id,{name:player.name,carrera:player.carrera,rol:player.rol,t:Date.now()}).catch(e=>console.error(e));
 members=[];hist=[];sel=null;toBuild();$('#who').textContent=player.name+' · '+player.rol;show('sGame')});
@@ -392,7 +418,7 @@ $('#save').onclick=async()=>{const design=JSON.parse(run.design),kg=run.failed?0
 const rec={name:player.name,carrera:player.carrera,rol:player.rol,kg,palitos:run.designUsed,t:Date.now(),etapa:run.failed||3,perdidos:run.lost[0]+run.lost[1],puente:design.map(m=>[...P(m.a),...P(m.b),m.n].join(','))};
 const prev=local[player.id]||dbScores.find(x=>x.id===player.id);myId=player.id;
 if(!prev||kg>Number(prev.kg)||(kg===Number(prev.kg)&&(rec.etapa>(Number(prev.etapa)||3)))){local[player.id]=rec;persist();if(fb){try{await fb.saveScore(player.id,rec);fbErr=''}catch(e){console.error(e);fbErr='No se pudo guardar en internet ('+(e.code||e.message)+'). Revisa que las reglas de Firestore estén publicadas.';toast(fbErr)}}else if(col){try{await col.doc(player.id).set(rec)}catch(e){shared=false;toast('No se pudo guardar en la tabla compartida; quedó en este dispositivo.')}}}
-else toast('Tu mejor marca sigue siendo '+prev.kg+' kg');toBuild();show('sBoard')};
+else toast('Tu mejor marca sigue siendo '+prev.kg+' kg');toBuild();if(ADMIN)show('sBoard');else{show('sReg');$('#thxT').textContent='¡Gracias por participar, '+player.name+'!';$('#thx').classList.add('on')}};
 
 /* ---------- animación ---------- */
 function loop(ts){const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;step(dt);draw();raf=requestAnimationFrame(loop)}
@@ -476,9 +502,10 @@ cx.restore()}
 
 
 /* ---------- tabla ---------- */
+function telOf(id){const c=(fb?dbCon[id]:null)||conL[id];return c&&c.tel?String(c.tel).replace(/\D/g,''):''}
 function list(){const src=shared?dbScores:Object.entries(local).map(([id,r])=>({id,...r}));
 const seen=new Set();
-return src.map(r=>({id:String(r.id),name:String(r.name||'—').slice(0,24),carrera:String(r.carrera||'—').slice(0,28),rol:String(r.rol||''),kg:Number(r.kg)||0,palitos:Number(r.palitos)||0,etapa:Number(r.etapa)||3,puente:Array.isArray(r.puente)?r.puente.slice(0,25).map(String):[]})).sort((a,b)=>b.kg-a.kg||a.palitos-b.palitos).filter(r=>{const k=nkey(r.name);if(seen.has(k))return false;seen.add(k);return true})}
+return src.map(r=>({id:String(r.id),name:String(r.name||'—').slice(0,24),carrera:String(r.carrera||'—').slice(0,28),rol:String(r.rol||''),kg:Number(r.kg)||0,palitos:Number(r.palitos)||0,etapa:Number(r.etapa)||3,puente:Array.isArray(r.puente)?r.puente.slice(0,25).map(String):[]})).sort((a,b)=>b.kg-a.kg||a.palitos-b.palitos).map(r=>({...r,tel:telOf(r.id)})).filter(r=>{const k=r.tel||nkey(r.name);if(seen.has(k))return false;seen.add(k);return true})}
 function pzSvg(pz){let h='<svg viewBox="-1.2 -3.6 10.4 6.4" xmlns="http://www.w3.org/2000/svg"><rect x="-1.2" y="0" width="1.2" height="3" fill="#0a2a5a"/><rect x="8" y="0" width="1.2" height="3" fill="#0a2a5a"/><path d="M-1.2 0H0V3M9.2 0H8V3" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width=".05"/>';
 pz.forEach(t=>{const v=t.split(',').map(Number);if(v.length!==5||v.some(x=>!isFinite(x)||Math.abs(x)>9))return;const n=Math.max(1,Math.min(3,v[4]|0));
 h+='<line x1="'+v[0]+'" y1="'+v[1]+'" x2="'+v[2]+'" y2="'+v[3]+'" stroke="#5a3414" stroke-width="'+(.16+n*.09)+'" stroke-linecap="round"/><line x1="'+v[0]+'" y1="'+v[1]+'" x2="'+v[2]+'" y2="'+v[3]+'" stroke="#e8b676" stroke-width="'+(.08+n*.09)+'" stroke-linecap="round"/>'});
@@ -492,33 +519,38 @@ if(!by[k]||t>by[k].t)by[k]={id:String(r.id),name,rol:['Alumno','Maestro','Visita
 return Object.values(by).sort((a,b)=>b.t-a.t)}
 const ICON={};document.querySelectorAll('.role').forEach(b=>ICON[b.dataset.r]=b.querySelector('svg').outerHTML);
 function rowP(r){return '<li class="hid'+(player&&nkey(player.name)===nkey(r.name)?' me':'')+'"><span class="ric '+r.rol+'" title="'+r.rol+'">'+ICON[r.rol]+'</span><span class="who"><b>'+esc(r.name)+'</b><span>'+r.rol+'</span></span></li>'}
-function row(r,i){return '<li class="'+(r.id===myId?'me':'')+'"><span class="med">'+(i+1)+'</span>'+(ADMIN?'<button type="button" class="th" data-pz="'+esc(r.id)+'" aria-label="Ver el puente de '+esc(r.name)+'">'+(r.puente.length?pzSvg(r.puente):'')+'</button>':'')+'<span class="who"><b>'+esc(r.name)+'</b><span>'+esc(r.carrera)+' · '+esc(r.rol)+'</span></span><span class="kg">'+r.kg.toFixed(1)+' kg<small>'+(r.etapa<3?(r.etapa===1?'cayó en el tráfico':'cayó en la inundación'):r.palitos+' palitos')+'</small></span></li>'}
-function renderBoard(){const L=list();shownList=L;const pub=ADMIN||showScores;
-$('#bTitle').textContent=pub?'Los mejores puentes':'Participantes';$('#miniTitle').textContent=pub?'Van ganando':'Últimos participantes';
-if(pub){$('#list').innerHTML=L.length?L.slice(0,10).map(row).join(''):'<li class="empty" style="display:block">Aún no hay puentes. ¡Sé el primero!</li>';
-$('#mini').innerHTML=L.length?L.slice(0,3).map(row).join(''):'<li class="empty" style="display:block;background:#eef1f6">Nadie ha jugado todavía.</li>'}
-else{const J=participants();$('#list').innerHTML=J.length?J.slice(0,30).map(rowP).join(''):'<li class="empty" style="display:block">Aún no hay participantes. ¡Sé el primero!</li>';
-$('#mini').innerHTML=J.length?J.slice(0,3).map(rowP).join(''):'<li class="empty" style="display:block;background:#eef1f6">Nadie ha jugado todavía.</li>'}
-if(ADMIN){$('#swShow').checked=showScores;$('#swTxt').innerHTML='Tabla de ranking <b>'+(showScores?'visible':'oculta')+'</b> para el público';
-$('#swNote').textContent=showScores?'El público ve los lugares y los kg.':'El público ve solo el ícono y el nombre de cada participante, sin repetir, el que jugó más recientemente arriba. Aquí en el stand siempre ves el ranking.'}
+function row(r,i){return '<li class="'+(r.id===myId?'me':'')+'"><span class="med">'+(i+1)+'</span>'+(ADMIN?'<button type="button" class="th" data-pz="'+esc(r.id)+'" aria-label="Ver el puente de '+esc(r.name)+'">'+(r.puente.length?pzSvg(r.puente):'')+'</button>':'')+'<span class="who"><b>'+esc(r.name)+'</b><span>'+esc(r.carrera)+' · '+esc(r.rol)+'</span>'+(ADMIN?(r.tel?'<span class="tel">Cel. '+esc(fmtTel(r.tel))+'</span> <a class="wa" href="https://wa.me/'+(r.tel.length===10?'52'+r.tel:r.tel)+'" target="_blank" rel="noopener">WhatsApp</a>':'<span class="tel">sin número</span>'):'')+'</span><span class="kg">'+r.kg.toFixed(1)+' kg<small>'+(r.etapa<3?(r.etapa===1?'cayó en el tráfico':'cayó en la inundación'):r.palitos+' palitos')+'</small></span></li>'}
+function fmtTel(t){return t.length===10?t.slice(0,3)+' '+t.slice(3,6)+' '+t.slice(6):t}
+function renderBoard(){const J=participants();$('#pN').textContent=J.length;
+$('#lastP').innerHTML=J.length?'<span class="ric '+J[0].rol+'" title="'+J[0].rol+'">'+ICON[J[0].rol]+'</span><span><small>Último en participar</small><b>'+esc(J[0].name)+'</b></span>':'<span><small>Último en participar</small><b>¡Sé el primero!</b></span>';
+if(!ADMIN)return;const L=list();shownList=L;const can=!fb||authed;
+$('#loginBox').style.display=fb&&!authed?'':'none';$('#sesBox').style.display=fb&&authed?'':'none';
+$('#list').innerHTML=!can?'<li class="empty" style="display:block">Inicia sesión para ver los resultados.</li>':L.length?L.slice(0,200).map(row).join(''):'<li class="empty" style="display:block">Aún no hay puentes guardados.</li>';
+$('#gal').style.display=can?'':'none';$('#csv').style.display=fb&&authed?'':'none';
 $('#where').textContent=fbErr?'⚠️ '+fbErr:shared?(fb?'Tabla en línea: se guarda en internet y se actualiza en vivo.':'Tabla compartida: se actualiza en vivo en todos los dispositivos del equipo.'):(window.FIREBASE_CONFIG?'Conectando con internet…':'Tabla guardada en este dispositivo (Firebase no está configurado).')}
 $('#toBoard').onclick=()=>show('sBoard');
 $('#next').onclick=()=>{$('#form').reset();player=null;show('sReg');$('#fName').focus()};
 $('#wipe').onclick=()=>$('#ask').classList.add('on');$('#askNo').onclick=()=>$('#ask').classList.remove('on');
 $('#askYes').onclick=async()=>{$('#ask').classList.remove('on');local={};persist();if(col&&shared){for(const r of dbScores){try{await col.doc(r.id).delete()}catch(e){toast('Solo el dueño puede borrar la tabla compartida');break}}}renderBoard()};
 renderBoard();ui();
-document.body.classList.toggle('adm',ADMIN);if(ADMIN){$('#gal').style.display='';$('#admBox').style.display=''}
-$('#swShow').onchange=async e=>{const v=e.target.checked;showScores=v;try{localStorage.setItem('retopuente-mostrar',v?'1':'0')}catch(_){}
-renderBoard();if(fb&&fb.setShow){try{await fb.setShow(v);toast(v?'El público ya ve el ranking':'Ranking oculto para el público')}catch(err){console.error(err);toast('No se pudo cambiar en internet: revisa las reglas de Firestore')}}else toast('Cambiado solo en este dispositivo (sin Firebase)')};
+document.body.classList.toggle('adm',ADMIN);
 renderBoard();
-if(!ADMIN){$('#qrBtn').style.display='none';$('#wipe').style.display='none'}
-window.rpReady=api=>{fb=api;$('#wipe').style.display='none';$('#csv').style.display=ADMIN?'':'none';
-if(api.subscribeShow)api.subscribeShow(v=>{showScores=v;try{localStorage.setItem('retopuente-mostrar',v?'1':'0')}catch(_){}renderBoard()},e=>console.error('ajustes',e));
-if(api.subscribePlayers)api.subscribePlayers(L=>{jugShared=true;dbJug=L;renderBoard()},e=>console.error('jugadores',e));
-api.subscribe(L=>{shared=true;dbScores=L;renderBoard()},e=>{console.error(e);shared=false;fbErr='No se pudo leer la tabla en internet ('+(e.code||e.message)+'). Revisa que las reglas de Firestore estén publicadas.';renderBoard()})};
+if(!ADMIN){$('#qrBtn').style.display='none';$('#wipe').style.display='none';$('#toBoard').style.display='none'}
+window.rpReady=api=>{fb=api;$('#wipe').style.display='none';
+api.subscribePlayers(L=>{jugShared=true;dbJug=L;renderBoard()},e=>console.error('jugadores',e));
+if(ADMIN&&api.onAuth){let unsub=[];api.onAuth(u=>{unsub.forEach(f=>{try{f()}catch(_){}});unsub=[];authed=!!u;
+if(u){$('#sesTxt').textContent='Sesión: '+u.email;
+unsub.push(api.subscribe(L=>{shared=true;dbScores=L;fbErr='';renderBoard()},e=>{console.error(e);shared=false;fbErr='No tienes permiso para ver los resultados ('+(e.code||e.message)+'). Revisa el correo del stand en las reglas.';renderBoard()}));
+unsub.push(api.subscribeContacts(L=>{dbCon={};L.forEach(c=>dbCon[c.id]=c);renderBoard()},e=>console.error('contactos',e)))}
+else{shared=false;dbScores=[];dbCon={}}renderBoard()})}
+renderBoard()};
+$('#loginF').addEventListener('submit',async e=>{e.preventDefault();$('#lErr').textContent='Entrando…';
+try{await fb.login($('#lEmail').value.trim(),$('#lPass').value);$('#lErr').textContent='';$('#lPass').value=''}catch(err){$('#lErr').textContent='No se pudo entrar: revisa el correo y la contraseña ('+(err.code||err.message)+').'}});
+$('#logout').onclick=()=>fb&&fb.logout();
+$('#thxGo').onclick=()=>{$('#thx').classList.remove('on');$('#form').reset();player=null;show('sReg')};
 $('#csv').onclick=async()=>{try{const P=await fb.listPlayers(),best={};dbScores.forEach(r=>best[r.id]=r);
 const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-const rows=[['Nombre','Carrera','Rol','Fecha','Mejor carga (kg)','Palitos','Puente (x1,y1,x2,y2,palitos)']].concat(P.sort((a,b)=>(a.t||0)-(b.t||0)).map(p=>[p.name,p.carrera,p.rol,new Date(p.t||0).toLocaleString('es-MX'),best[p.id]?best[p.id].kg:'',best[p.id]?best[p.id].palitos:'',best[p.id]&&Array.isArray(best[p.id].puente)?best[p.id].puente.join(' | '):'']));
+const rows=[['Nombre','Carrera','Rol','Celular','Fecha','Mejor carga (kg)','Palitos','Puente (x1,y1,x2,y2,palitos)']].concat(P.sort((a,b)=>(a.t||0)-(b.t||0)).map(p=>[p.name,p.carrera,p.rol,telOf(p.id),new Date(p.t||0).toLocaleString('es-MX'),best[p.id]?best[p.id].kg:'',best[p.id]?best[p.id].palitos:'',best[p.id]&&Array.isArray(best[p.id].puente)?best[p.id].puente.join(' | '):'']));
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}));a.download='registros-retopuente.csv';a.click()}catch(e){toast('No se pudieron descargar los registros')}};
 $('#qrBtn').onclick=()=>{const url=location.href.split('#')[0];$('#qrUrl').textContent=url;$('#qrM').classList.add('on');
 const mk=()=>{const b=$('#qrBox');b.innerHTML='';new QRCode(b,{text:url,width:240,height:240,correctLevel:QRCode.CorrectLevel.M});setTimeout(()=>{const c=b.querySelector('canvas');if(c)$('#qrDl').href=c.toDataURL('image/png')},100)};
@@ -544,15 +576,19 @@ const cfg=window.FIREBASE_CONFIG;
 if(cfg&&cfg.projectId){try{
 const V='https://www.gstatic.com/firebasejs/10.12.2/';
 const{initializeApp}=await import(V+'firebase-app.js');const fs=await import(V+'firebase-firestore.js');
-const db=fs.getFirestore(initializeApp(cfg));
+const app=initializeApp(cfg),db=fs.getFirestore(app);const ADMIN=location.hash==='#stand';
+let au=null,am=null;if(ADMIN){am=await import(V+'firebase-auth.js');au=am.getAuth(app)}
 window.rpReady&&window.rpReady({
 saveScore:(id,r)=>fs.setDoc(fs.doc(db,'scores',id),r),
 savePlayer:(id,r)=>fs.setDoc(fs.doc(db,'jugadores',id),r),
+saveContact:(id,r)=>fs.setDoc(fs.doc(db,'contactos',id),r),
 listPlayers:async()=>(await fs.getDocs(fs.collection(db,'jugadores'))).docs.map(d=>({id:d.id,...d.data()})),
-subscribe:(ok,bad)=>fs.onSnapshot(fs.query(fs.collection(db,'scores'),fs.orderBy('kg','desc'),fs.limit(300)),q=>ok(q.docs.map(d=>({id:d.id,...d.data()}))),bad),
-subscribePlayers:(ok,bad)=>fs.onSnapshot(fs.query(fs.collection(db,'jugadores'),fs.orderBy('t','desc'),fs.limit(300)),q=>ok(q.docs.map(d=>({id:d.id,...d.data()}))),bad),
-setShow:v=>fs.setDoc(fs.doc(db,'ajustes','tabla'),{mostrar:v,t:Date.now()}),
-subscribeShow:(ok,bad)=>fs.onSnapshot(fs.doc(db,'ajustes','tabla'),d=>ok(d.exists()?d.data().mostrar!==false:true),bad)});
+subscribe:(ok,bad)=>fs.onSnapshot(fs.query(fs.collection(db,'scores'),fs.orderBy('kg','desc'),fs.limit(500)),q=>ok(q.docs.map(d=>({id:d.id,...d.data()}))),bad),
+subscribeContacts:(ok,bad)=>fs.onSnapshot(fs.collection(db,'contactos'),q=>ok(q.docs.map(d=>({id:d.id,...d.data()}))),bad),
+subscribePlayers:(ok,bad)=>fs.onSnapshot(fs.query(fs.collection(db,'jugadores'),fs.orderBy('t','desc'),fs.limit(1000)),q=>ok(q.docs.map(d=>({id:d.id,...d.data()}))),bad),
+onAuth:au?(cb=>am.onAuthStateChanged(au,cb)):null,
+login:(e,p)=>am.signInWithEmailAndPassword(au,e,p),
+logout:()=>am.signOut(au)});
 }catch(e){console.error('Firebase',e)}}
 </script>
 </body>
